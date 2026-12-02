@@ -7,8 +7,10 @@ from rag.agent_workflow import workflow
 from rag.db import init_db
 from rag.ingest import ingest_markdown
 from rag.retrieve import retrieve
-from rag.chat import generate_answer
+from rag.embeddings import EmbeddingGenerationError
+from rag.chat import generate_answer, BedrockGenerationError
 from rag.auth import require_user, create_user_api_key, UserContext
+
 
 load_dotenv()
 
@@ -157,7 +159,18 @@ def v1_chat(req: V1ChatRequest, user: UserContext = Depends(require_user)):
 
     nb = (req.notebook or "default").strip() or "default"
 
-    hits = retrieve(user_id=user.user_id, notebook=nb, query=q, top_k=req.top_k)
+    try:
+        hits = retrieve(
+            user_id=user.user_id,
+            notebook=nb,
+            query=q,
+            top_k=req.top_k
+        )
+    except EmbeddingGenerationError:
+        raise HTTPException(
+            status_code=503,
+            detail="Document retrieval is temporarily unavailable."
+        )
 
     if not hits:
         return {"q": q, "answer": "Not found in knowledge base.", "grounded": False, "citations": [], "hits_count": 0}
@@ -204,7 +217,15 @@ def v1_chat(req: V1ChatRequest, user: UserContext = Depends(require_user)):
         + "\n\n".join(context_blocks)
     )
 
-    answer = generate_answer(prompt, system_prompt=system)
+
+    try:
+        answer = generate_answer(prompt, system_prompt=system)
+    except BedrockGenerationError:
+        raise HTTPException(
+            status_code=503,
+            detail="AI answer generation is temporarily unavailable."
+    )
+
 
     return {
         "q": q,

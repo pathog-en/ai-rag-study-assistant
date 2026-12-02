@@ -3,9 +3,13 @@ import json
 import boto3
 from botocore.exceptions import BotoCoreError, ClientError
 
+class BedrockGenerationError(RuntimeError):
+    """Raised when Bedrock cannot generate an answer."""
+    pass
+
 def generate_answer(prompt: str, system_prompt: str | None = None) -> str:
     if os.getenv("USE_BEDROCK", "true").lower() not in ("1", "true", "yes"):
-        return "Bedrock disabled (USE_BEDROCK=false)."
+        raise BedrockGenerationError("Bedrock generation is disabled")
 
     region = os.getenv("AWS_REGION", "us-east-1")
     model_id = os.getenv(
@@ -38,6 +42,5 @@ def generate_answer(prompt: str, system_prompt: str | None = None) -> str:
         # Claude returns content list
         return data["content"][0]["text"]
 
-    except (ClientError, BotoCoreError, Exception) as e:
-        return f"Bedrock invocation failed: {type(e).__name__}: {e}"
-
+    except Exception as e:
+        raise BedrockGenerationError("Bedrock generation failed") from e

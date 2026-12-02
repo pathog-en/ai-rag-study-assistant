@@ -1,9 +1,14 @@
-﻿import os
+﻿import json
+import os
 import hashlib
 from typing import List
 
 import boto3
 from botocore.exceptions import BotoCoreError, ClientError
+
+class EmbeddingGenerationError(RuntimeError):
+    """Raised when Bedrock embedding generation fails."""
+    pass
 
 
 def _mock_embedding(text: str, dim: int = 1024) -> List[float]:
@@ -29,15 +34,17 @@ def embed_texts(texts: List[str]) -> List[List[float]]:
         try:
             resp = client.invoke_model(
                 modelId=model_id,
-                body=f'{{"inputText": {t!r}}}',
+                body=json.dumps({"inputText": t}),
                 accept="application/json",
                 contentType="application/json",
             )
             body = resp["body"].read().decode("utf-8")
-            import json
             emb = json.loads(body)["embedding"]
             vectors.append(emb)
-        except (BotoCoreError, ClientError, KeyError, ValueError):
-            vectors.append(_mock_embedding(t))
+        except (BotoCoreError, ClientError, KeyError, ValueError) as exc:
+            raise EmbeddingGenerationError(
+                "Bedrock embedding generation failed"
+            ) from exc
+
 
     return vectors
