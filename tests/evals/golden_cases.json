@@ -34,6 +34,23 @@
     {
       "question": "What adjusts Kubernetes replicas automatically?",
       "expected_title": "Kubernetes Autoscaling"
+    },
+    {
+      "question": "If I upload a file to AWS, how can I store and find it using an object key?",
+      "expected_title": "S3 Fundamentals"
+    },
+    {
+      "question": "Which Azure service helps me keep application credentials and certificates secure?",
+      "expected_title": "Azure Key Vault"
+    },
+    {
+      "question": "How does Terraform remember which deployed resources belong to its configuration?",
+      "expected_title": "Terraform State"
+    },
+    {
+      "question": "What Kubernetes feature automatically changes the number of running replicas using metrics?",
+      "expected_title": "Kubernetes Autoscaling"
     }
   ]
 }
+
