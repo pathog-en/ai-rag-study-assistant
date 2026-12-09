@@ -1,4 +1,4 @@
-
+﻿
 import json
 import os
 import sys
@@ -92,7 +92,7 @@ def run_evaluation():
 
         n = len(dataset["cases"])
 
-        print("=== ENTRY 121 EVALUATION RESULTS ===")
+        print("=== RAG RETRIEVAL EVALUATION RESULTS ===")
         print("Questions tested:", n)
         print("Hit Rate@1:", round(sum(scores_1) / n, 3))
         print("Hit Rate@3:", round(sum(scores_3) / n, 3))
@@ -107,3 +107,5 @@ def run_evaluation():
 
 if __name__ == "__main__":
     run_evaluation()
+
+

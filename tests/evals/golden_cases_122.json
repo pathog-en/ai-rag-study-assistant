@@ -1,0 +1,56 @@
+
+{
+  "documents": [
+    {
+      "title": "S3 Fundamentals",
+      "content": "Amazon S3 stores data as objects inside buckets. Each object has a key."
+    },
+    {
+      "title": "Azure Key Vault",
+      "content": "Azure Key Vault manages secrets, cryptographic keys, and certificates."
+    },
+    {
+      "title": "Terraform State",
+      "content": "Terraform state tracks infrastructure resources and their mappings to configuration."
+    },
+    {
+      "title": "Kubernetes Autoscaling",
+      "content": "The Kubernetes Horizontal Pod Autoscaler adjusts workload replicas based on metrics."
+    }
+  ],
+  "cases": [
+    {
+      "question": "How does Amazon S3 store data?",
+      "expected_title": "S3 Fundamentals"
+    },
+    {
+      "question": "Where can Azure applications store secrets?",
+      "expected_title": "Azure Key Vault"
+    },
+    {
+      "question": "What does Terraform state track?",
+      "expected_title": "Terraform State"
+    },
+    {
+      "question": "What adjusts Kubernetes replicas automatically?",
+      "expected_title": "Kubernetes Autoscaling"
+    },
+    {
+      "question": "If I upload a file to AWS, how can I store and find it using an object key?",
+      "expected_title": "S3 Fundamentals"
+    },
+    {
+      "question": "Which Azure service helps me keep application credentials and certificates secure?",
+      "expected_title": "Azure Key Vault"
+    },
+    {
+      "question": "How does Terraform remember which deployed resources belong to its configuration?",
+      "expected_title": "Terraform State"
+    },
+    {
+      "question": "What Kubernetes feature automatically changes the number of running replicas using metrics?",
+      "expected_title": "Kubernetes Autoscaling"
+    }
+  ]
+}
+

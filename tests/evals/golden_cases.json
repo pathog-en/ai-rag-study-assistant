@@ -16,6 +16,22 @@
     {
       "title": "Kubernetes Autoscaling",
       "content": "The Kubernetes Horizontal Pod Autoscaler adjusts workload replicas based on metrics."
+    },
+    {
+      "title": "S3 Lifecycle Rules",
+      "content": "Amazon S3 lifecycle rules move objects between storage classes or delete them based on age. They do not define how object keys identify stored objects."
+    },
+    {
+      "title": "Azure App Configuration",
+       "content": "Azure App Configuration stores application settings and feature flags as key-value pairs."
+    },
+    {
+      "title": "Terraform Plan",
+      "content": "Terraform plan previews infrastructure changes before apply and compares configuration with existing resources."
+    },
+    {
+      "title": "Kubernetes Deployment",
+      "content": "A Kubernetes Deployment maintains a declared number of pod replicas and manages rolling updates."
     }
   ],
   "cases": [
